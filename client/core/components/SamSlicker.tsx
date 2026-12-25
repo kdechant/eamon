@@ -2,6 +2,7 @@ import * as pluralize from "pluralize";
 import type * as React from "react";
 import { getAxios } from "../../main-hall/utils/api";
 import type { PropsWithGame } from "../types";
+import { formatStatBonus } from "../utils";
 
 const SamSlicker: React.FC<PropsWithGame> = (props) => {
   // public constructor(props) {
@@ -48,6 +49,9 @@ const SamSlicker: React.FC<PropsWithGame> = (props) => {
   const savePlayer = () => {
     const game = props.game;
     game.player.gold += game.player.profit;
+    game.player.hardiness = game.player.base_stats.hardiness;
+    game.player.agility = game.player.base_stats.agility;
+    game.player.charisma = game.player.base_stats.charisma;
     const axios = getAxios();
 
     // const rating_data = {
@@ -99,27 +103,47 @@ const SamSlicker: React.FC<PropsWithGame> = (props) => {
             <tr>
               <th>Name</th>
               <th>Type</th>
-              <th>Odds</th>
               <th>Damage</th>
+              <th>&nbsp;</th>
               <th>Value</th>
+              <th>&nbsp;</th>
             </tr>
           </thead>
           <tbody>
             {weapons.map((artifact) => {
               const icon_url = "/static/images/ravenmore/128/" + artifact.getIcon() + ".png";
+              const bonuses = [];
+              if (artifact.weapon_odds) {
+                bonuses.push(`${formatStatBonus(artifact.weapon_odds)}% to hit`);
+              }
+              if (artifact.data?.hd) {
+                bonuses.push(`${formatStatBonus(artifact.data?.hd)} HD`);
+              }
+              if (artifact.data?.ag) {
+                bonuses.push(`${formatStatBonus(artifact.data?.ag)} AG`);
+              }
+              if (artifact.data?.ch) {
+                bonuses.push(`${formatStatBonus(artifact.data?.ch)} CH`);
+              }
               return (
                 <tr className="artifact" key={artifact.id}>
                   <td>{artifact.name}</td>
                   <td className="weapon-icon">
                     <img src={icon_url} alt={artifact.getTypeName()} title={artifact.getTypeName()} />
                   </td>
-                  <td>{artifact.weapon_odds}%</td>
                   <td>
-                    {artifact.dice} d {artifact.sides}
+                    {artifact.dice}d{artifact.sides} {formatStatBonus(artifact.data?.damage)}
+                  </td>
+                  <td>
+                    {bonuses.map((bonus) => (
+                      <span key={bonus} className="artifact-info me-4">
+                        {bonus}
+                      </span>
+                    ))}
                   </td>
                   <td>{artifact.value} gp</td>
                   <td>
-                    <button className="btn btn-primary" onClick={() => sell(artifact)}>
+                    <button type="button" className="btn btn-primary" onClick={() => sell(artifact)}>
                       Sell
                     </button>
                   </td>

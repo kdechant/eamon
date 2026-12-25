@@ -350,6 +350,7 @@ export class Monster extends GameObject {
       ch: 0,
       armor_class: 0,
       damage: 0,
+      damage_multi: 1,
     };
 
     // Artifacts equipped
@@ -374,6 +375,9 @@ export class Monster extends GameObject {
         if (artifact.data?.ch) {
           modifiers.ch += artifact.data.ch;
         }
+        if (artifact.data?.damage_multi) {
+          modifiers.damage_multi *= artifact.data.damage_multi;
+        }
         if (artifact.data?.damage) {
           modifiers.damage += artifact.data.damage;
         }
@@ -396,6 +400,9 @@ export class Monster extends GameObject {
       }
       if (effect.properties.armor_class) {
         modifiers.armor_class += effect.properties.armor_class;
+      }
+      if (effect.properties.damage_multi) {
+        modifiers.damage_multi *= effect.properties.damage_multi;
       }
       if (effect.properties.damage) {
         modifiers.damage += effect.properties.damage;
@@ -954,13 +961,15 @@ export class Monster extends GameObject {
    */
   public rollAttackDamage() {
     const w = this.getWeapon();
-    if (w) {
-      // using a weapon
-      return game.diceRoll(w.dice, w.sides);
-    } else {
-      // natural weapons
-      return game.diceRoll(this.weapon_dice, this.weapon_sides);
-    }
+    const base_damage = w
+      ? game.diceRoll(w.dice, w.sides)
+      : // natural weapons
+        game.diceRoll(this.weapon_dice, this.weapon_sides);
+
+    const multiplier = this.stat_modifiers?.damage_multi || 1;
+    const bonus = this.stat_modifiers?.damage || 0;
+
+    return base_damage * multiplier + bonus;
   }
 
   /**

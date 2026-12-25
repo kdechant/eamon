@@ -218,6 +218,8 @@ class PlayerViewSet(viewsets.ModelViewSet):
             if 'weapon_type' not in data['inventory'][key] or data['inventory'][key]['weapon_type'] == 0:
                 data['inventory'][key]['weapon_type'] = None
             data['inventory'][key]['player'] = instance.id
+            if data['inventory'][key]['data'] == "{}":
+                data['inventory'][key]['data'] = None
 
         serializer = self.get_serializer(instance, data=request.data, partial=False)
         serializer.is_valid(raise_exception=True)

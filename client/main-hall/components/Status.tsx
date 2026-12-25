@@ -1,3 +1,4 @@
+import { formatStatBonus } from "../../core/utils";
 import { usePlayer } from "../hooks";
 import { getIcon, getTypeName, isArmor, isWeapon } from "../models/artifact";
 import { ucFirst } from "../utils";
@@ -102,21 +103,36 @@ const Status = () => {
 
           {artifacts.map((artifact) => {
             const icon_url = "/static/images/ravenmore/128/" + getIcon(artifact) + ".png";
-
+            const bonuses = [];
+            if (artifact.weapon_odds) {
+              bonuses.push(`${formatStatBonus(artifact.weapon_odds)}% to hit`);
+            }
+            if (artifact.data?.hd) {
+              bonuses.push(`${formatStatBonus(artifact.data?.hd)} HD`);
+            }
+            if (artifact.data?.ag) {
+              bonuses.push(`${formatStatBonus(artifact.data?.ag)} AG`);
+            }
+            if (artifact.data?.ch) {
+              bonuses.push(`${formatStatBonus(artifact.data?.ch)} CH`);
+            }
             if (isWeapon(artifact)) {
-              const odds = (artifact.weapon_odds > 0 ? "+" : "") + artifact.weapon_odds;
               return (
                 <div key={artifact.uuid} className="row">
-                  <div className="icon col-3 col-sm-2 px-0 px-sm-2">
+                  <div className="icon col-3 col-sm-2 px-0 px-sm-1">
                     <img src={icon_url} width="48" height="48" alt={getTypeName(artifact)} />
                   </div>
-                  <div className="col-9 col-sm-9 px-0 px-sm-2">
+                  <div className="col-9 col-sm-10 px-0 px-sm-1">
                     <span className="artifact-name">{ucFirst(artifact.name)}</span>
                     <br />
                     <span className="artifact-info me-4">
-                      {artifact.dice}d{artifact.sides}
+                      {artifact.dice}d{artifact.sides} {formatStatBonus(artifact.data?.damage)}
                     </span>
-                    {artifact.weapon_odds !== 0 && <span className="artifact-info me-4">{odds}% to hit</span>}
+                    {bonuses.map((bonus) => (
+                      <span key={bonus} className="artifact-info me-4">
+                        {bonus}
+                      </span>
+                    ))}
                     <span className="artifact-info me-4">Weight: {artifact.weight}</span>
                   </div>
                 </div>
@@ -134,13 +150,22 @@ const Status = () => {
                   <span className="artifact-name">{ucFirst(artifact.name)}</span>
                   <br />
                   <span className="artifact-info me-4">AC: {artifact.armor_class}</span>
-                  {player.armor_expertise === 0 && (
-                    <span className="artifact-info me-4">Penalty: {artifact.armor_penalty}%</span>
-                  )}
-                  {player.armor_expertise > 0 && (
-                    <span className="artifact-info me-4">
-                      Penalty: <span style={{ textDecoration: "line-through" }}>{artifact.armor_penalty}%</span>{" "}
-                      {adjustedPenalty}%
+                  {artifact.armor_penalty > 0 && (
+                    <span>
+                      {player.armor_expertise === 0 && (
+                        <span className="artifact-info me-4">To Hit Penalty: {artifact.armor_penalty}%</span>
+                      )}
+                      {player.armor_expertise > 0 && (
+                        <span className="artifact-info me-4">
+                          {artifact.armor_penalty && (
+                            <span>
+                              To Hit Penalty:{" "}
+                              <span style={{ textDecoration: "line-through" }}>{artifact.armor_penalty}%</span>{" "}
+                            </span>
+                          )}
+                          {adjustedPenalty}%
+                        </span>
+                      )}
                     </span>
                   )}
                   <span className="artifact-info me-4">Weight: {artifact.weight}</span>

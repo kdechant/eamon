@@ -96,6 +96,11 @@ class PlayerArtifact(models.Model):
     armor_type = models.IntegerField(default=0, choices=ARMOR_TYPES, null=True)
     armor_class = models.IntegerField(default=0, null=True)
     armor_penalty = models.IntegerField(default=0, null=True)
+    data = models.JSONField(
+        null=True, blank=True,
+        help_text="Adventure-specific data for this artifact, e.g., elemental weapon, etc."
+                  "Enter as a JSON object."
+    )
 
     def __str__(self):
         return "{} {}".format(self.player, self.name)

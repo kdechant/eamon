@@ -81,3 +81,10 @@ export function parseJSON(data) {
     return {};
   }
 }
+
+export function formatStatBonus(amount: number): string {
+  if (!amount) {
+    return "";
+  }
+  return (amount > 0 ? "+" : "") + amount;
+}

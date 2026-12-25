@@ -18,17 +18,6 @@ export var event_handlers = {
     for (const i of [6, 20, 21, 45, 47, 48, 49, 50, 51]) {
       game.artifacts.get(i).seen = true;
     }
-
-    // initialize custom spells
-    game.player.spell_counters["trezore"] = 0;
-  },
-
-  attackDamage: function (attacker: Monster, defender: Monster, damage: number) {
-    if (attacker.id === Monster.PLAYER && attacker.spell_counters["trezore"] > 0) {
-      // trezore spell damage multiplier
-      return damage * 4;
-    }
-    return true;
   },
 
   endTurn2: function () {
@@ -45,7 +34,7 @@ export var event_handlers = {
 
   give: function (arg: string, artifact: Artifact, recipient: Monster) {
     if (artifact.id === 24 && recipient.id > 2) {
-      game.history.write(recipient.name + " appears to be afraid to take it, but does.");
+      game.history.write(`${recipient.name} appears to be afraid to take it, but does.`);
     }
 
     if (recipient.id === 8) {
@@ -90,7 +79,7 @@ export var event_handlers = {
     if (recipient.id === 1) {
       // king
       if (artifact.id === 24) {
-        game.history.write(recipient.name + " thanks you.", "special");
+        game.history.write(`${recipient.name} thanks you.`, "special");
       }
       if (artifact.id === 32 && !recipient.hasArtifact(33)) {
         game.effects.print(23);
@@ -116,10 +105,18 @@ export var event_handlers = {
         const sword = game.artifacts.get(37);
         if (recipient.hasArtifact(15)) {
           sword.sides = 10;
+          sword.data = {
+            hd: 4,
+            damage: 2,
+          };
         } else if (recipient.hasArtifact(16)) {
           sword.sides = 8;
+          sword.data = {
+            hd: 2,
+            damage: 1,
+          };
         } else if (recipient.hasArtifact(17)) {
-          sword.sides = 6;
+          sword.sides = 8;
         }
         // magic powder is not as good as the amulet
         if (recipient.hasArtifact(23) && !recipient.hasArtifact(25)) {
@@ -179,7 +176,7 @@ export var event_handlers = {
     }
     // see also the check in line 615 of the EDX code - if king is in room you last left?
     if (room.id === 8 && exit.room_to !== 7 && king.isHere() && game.data["holfane speaks"] !== 4) {
-      game.history.write(king.name + " won't let you pass!");
+      game.history.write(`${king.name} won't let you pass!`);
       return false;
     }
 
@@ -196,9 +193,18 @@ export var event_handlers = {
     phrase = phrase.toLowerCase();
     switch (phrase) {
       case "trezore":
-        if (game.player.spell_counters["trezore"] === 0) {
+        if (!game.player.timed_effects.trezore) {
           game.history.write("Your strength in combat suddenly increases by fourfold!", "special");
-          game.player.spell_counters["trezore"] = game.diceRoll(1, 12) + 5;
+          const duration = 5 + game.diceRoll(1, 12);
+          game.player.timed_effects.trezore = {
+            name: "trezore",
+            duration,
+            timer: duration,
+            counters: 1,
+            properties: {
+              damage_multi: 4,
+            },
+          };
         } else {
           game.effects.print(18);
         }
@@ -207,7 +213,6 @@ export var event_handlers = {
         if (!game.player.timed_effects.qorgaw) {
           game.effects.print(17);
           const duration = 5 + game.diceRoll(1, 12);
-          // game.player.spell_counters['qorgaw'] = game.diceRoll(1, 12) + 5;
           game.player.timed_effects.qorgaw = {
             name: "qorgaw",
             duration,
@@ -231,7 +236,7 @@ export var event_handlers = {
         }
         break;
       case "info":
-        game.history.write("The magic words the king told you are: " + game.data["active words"]);
+        game.history.write(`The magic words the king told you are: ${game.data["active words"]}`);
         break;
     }
   },

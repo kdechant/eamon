@@ -1767,7 +1767,9 @@ export class AccioCommand implements BaseCommand {
       if (!a.seen) a.showDescription();
       a.moveToInventory();
       game.history.write(`${a.name} taken.`);
-      a.data.for_sale = false;
+      if (a.data.for_sale) {
+        a.data.for_sale = false;
+      }
       game.player.updateInventory();
     } else {
       if (m) {

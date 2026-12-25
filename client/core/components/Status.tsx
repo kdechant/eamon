@@ -6,7 +6,7 @@ import { titleCase } from "../../main-hall/utils";
 import type { Artifact } from "../models/artifact";
 import type Game from "../models/game";
 import { Monster } from "../models/monster";
-import { formatList } from "../utils";
+import { formatList, formatStatBonus } from "../utils";
 
 type StatusProps = {
   game: Game;
@@ -88,12 +88,6 @@ const Status: React.FC<StatusProps> = (props) => {
             </div>
             {game.player.status_message ? <div className="status-text col-12">({game.player.status_message})</div> : ""}
           </div>
-          Timed effects:
-          {Object.values(game.player.timed_effects).map((eff, i) => (
-            <span key={eff.name}>
-              {eff.name}: {eff.timer}
-            </span>
-          ))}
           <div className="weapon-abilities row no-gutters">
             <div className="axe col">
               Axe:
@@ -149,8 +143,8 @@ const Status: React.FC<StatusProps> = (props) => {
           {game.player.weapon ? (
             <div className="weapon row">
               <div className="col">
-                Ready weapon: {titleCase(game.player.weapon.name)} ({game.player.weapon.dice}d{game.player.weapon.sides}
-                )
+                Ready weapon: {titleCase(game.player.weapon.name)} ({game.player.weapon.dice}d{game.player.weapon.sides}{" "}
+                {formatStatBonus(game.player.weapon.data?.damage)})
               </div>
             </div>
           ) : (
