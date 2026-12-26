@@ -23,8 +23,8 @@ c = Connection(
     user='ubuntu',
     connect_kwargs=connect_kwargs
 )
-server_python = '/var/www/vhosts/eamon/.venv/bin/python'
 server_root = '/var/www/vhosts/eamon'
+uv_path = '/home/ubuntu/.local/bin/uv'
 
 # utility functions
 
@@ -93,7 +93,7 @@ def _db_push(prefix="eamon", tables=None):
 
 def _db_migrate():
     print('running DB migrations on server...')
-    c.run('{} {}/manage.py migrate'.format(server_python, server_root))
+    c.run('cd {} && {} run python manage.py migrate'.format(server_root, uv_path))
 
 
 def _db_backup():
@@ -171,7 +171,10 @@ def deploy_python(context):
     # with cd() is not in fabric 2 yet
     c.run('cd {} && git pull'.format(server_root))
     print('-- installing python packages...')
-    c.run('cd {} && pipenv install'.format(server_root))
+    # We need to run some uv command to get uv to install the packages.
+    # The environment vars here are to get mysqlclient to build.
+    # See https://stackoverflow.com/questions/76585758/mysqlclient-cannot-install-via-pip-cannot-find-pkg-config-name-in-ubuntu/76801424#76801424
+    c.run('MYSQLCLIENT_CFLAGS="-I/usr/include/mysql" MYSQLCLIENT_LDFLAGS="-L/usr/lib/x86_64-linux-gnu -lmysqlclient" cd {} && {} run manage.py check'.format(server_root, uv_path))
     _db_migrate()
 
 
@@ -188,7 +191,7 @@ def deploy_js(context):
         c.put(file, remote='{}/adventures/'.format(remote_static))
     c.put('client/build/static/css/style.css', remote='{}/css/'.format(remote_static))
     print('-- collecting static...')
-    c.run('{} {}/manage.py collectstatic --no-input'.format(server_python, server_root))
+    c.run('cd {} && {} run manage.py collectstatic --no-input'.format(server_root, uv_path))
     print('-- restarting server...')
     c.run('sudo apachectl graceful')
     print('-- Done!')
@@ -204,9 +207,9 @@ def build_sqlite_db(context):
     # print('-- Exporting data from the master DB...')
     # local("python -Xutf8 manage.py dumpdata --indent 2 --database default --exclude=contenttypes --exclude=auth --exclude=admin --exclude=sessions --output db/dumpdata.json")
     print('-- Running Migrations on SQLite DB...')
-    local("python manage.py migrate --database sqlite")
+    local("uv run python manage.py migrate --database sqlite")
     print('-- Importing data...')
-    local("python -Xutf8 manage.py loaddata --database sqlite db/dumpdata.json")
+    local("uv run python -Xutf8 manage.py loaddata --database sqlite db/dumpdata.json")
     print('-- Creating distributable copy...')
     if platform.system() == 'Windows':
         local("del db\\eamon.sqlite3.dist.old")
