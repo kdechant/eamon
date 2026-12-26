@@ -338,25 +338,15 @@ sdist = { url = "https://files.pythonhosted.org/packages/d6/72/9848a2d631dad70d7
 
 [[package]]
 name = "django-taggit"
-version = "1.5.1"
+version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ec/2c/0f73f06a880836bab5f5d4de726e1062e5362ce6b18580c6cc5b994cdde7/django-taggit-1.5.1.tar.gz", hash = "sha256:e5bb62891f458d55332e36a32e19c08d20142c43f74bc5656c803f8af25c084a", size = 52766, upload-time = "2021-07-06T01:17:55.341Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/54/241541a011c1e146c2708f0cf148f9255b7c04abecdf28e0f589d54c1851/django-taggit-4.0.0.tar.gz", hash = "sha256:4d52de9d37245a9b9f98c0ec71fdccf1d2283e38e8866d40a7ae6a3b6787a161", size = 58638, upload-time = "2023-05-04T02:15:57.57Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6f/ce/ad830d2410d5930025b11ec9f0b40cadbf42cb78335c4d5ba9bf246d0c07/django_taggit-1.5.1-py3-none-any.whl", hash = "sha256:dfe9e9c10b5929132041de0c00093ef0072c73c2a97d0f74a818ae50fa77149a", size = 53055, upload-time = "2021-07-06T01:17:44.08Z" },
+    { url = "https://files.pythonhosted.org/packages/94/64/bb3432a4c177e16b236f0a211a984f51f44a287bac6a194762f1731a8994/django_taggit-4.0.0-py3-none-any.whl", hash = "sha256:eb800dabef5f0a4e047ab0751f82cf805bc4a9e972037ef12bf519f52cd92480", size = 60337, upload-time = "2023-05-04T02:16:48.847Z" },
 ]
-
-[[package]]
-name = "django-taggit-serializer"
-version = "0.1.7"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django-taggit" },
-    { name = "six" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/68/c4/9737e1df18ca8af0f40f46a54af08a15d75eb7afd7805ba94c87fc042ae3/django-taggit-serializer-0.1.7.tar.gz", hash = "sha256:f712eb2482079be452bcd1e82b18a820e26427c3ee1cef2b4fcd4d6b8b9f14d0", size = 5589, upload-time = "2018-06-20T13:53:19.93Z" }
 
 [[package]]
 name = "djangorestframework"
@@ -402,7 +392,6 @@ dependencies = [
     { name = "django-rest-swagger" },
     { name = "django-settings-export" },
     { name = "django-taggit" },
-    { name = "django-taggit-serializer" },
     { name = "djangorestframework" },
     { name = "djangorestframework-simplejwt" },
     { name = "fabric" },
@@ -430,8 +419,7 @@ requires-dist = [
     { name = "django-mptt", specifier = "~=0.12" },
     { name = "django-rest-swagger", specifier = "~=2.2" },
     { name = "django-settings-export", specifier = "==1.2.1" },
-    { name = "django-taggit", specifier = "~=1.3" },
-    { name = "django-taggit-serializer", specifier = "~=0.1" },
+    { name = "django-taggit", specifier = "==4.0.0" },
     { name = "djangorestframework", specifier = "~=3.12.4" },
     { name = "djangorestframework-simplejwt", specifier = "==4.8.0" },
     { name = "fabric", specifier = "~=3.2.2" },

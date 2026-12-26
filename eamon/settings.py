@@ -48,7 +48,6 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     'taggit',       # django-taggit package for model tagging
-    'taggit_serializer',  # rest framework serializer for django-taggit tag field
 
     # custom code
     'adventure',

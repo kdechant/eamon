@@ -1,6 +1,5 @@
 from rest_framework import serializers
-from taggit_serializer.serializers import (TagListSerializerField,
-                                           TaggitSerializer)
+from taggit.serializers import (TagListSerializerField, TaggitSerializer)
 from adventure.models import Adventure, Author, Room, RoomExit, Artifact, Effect, Monster, \
     Hint, HintAnswer
 
