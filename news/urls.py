@@ -1,7 +1,7 @@
-from django.conf.urls import url, include
+from django.urls import include, re_path
 
 from . import views
 
 urlpatterns = [
-    url(r'^$', views.news, name='news'),
+    re_path(r'^$', views.news, name='news'),
 ]

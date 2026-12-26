@@ -46,7 +46,7 @@ INSTALLED_APPS = [
     # third-party apps from pypi
     'ckeditor',
     'rest_framework',
-    'corsheaders',
+    'corsheaders',  # django-cors-headers
     'taggit',       # django-taggit package for model tagging
 
     # custom code
@@ -160,7 +160,7 @@ REST_FRAMEWORK = {
 }
 
 CORS_ORIGIN_WHITELIST = (
-    'localhost:3000',
+    'http://localhost:3000',
 )
 
 # Google Analytics

@@ -1,4 +1,4 @@
-from django.conf.urls import url, include
+from django.urls import include, re_path
 from rest_framework import routers
 
 from . import views
@@ -32,24 +32,24 @@ designer_router.register(r'adventures/(?P<adventure_id>[\w-]+)/hints', designer_
 
 urlpatterns = [
     # REST API routes
-    url(r'^api/', include(router.urls)),
-    url(r'^api/designer/', include(designer_router.urls)),
+    re_path(r'^api/', include(router.urls)),
+    re_path(r'^api/designer/', include(designer_router.urls)),
 
     # regular Django pages
-    url(r'^$', views.index, name='index'),
-    url(r'^about$', views.about, name='about'),
-    url(r'^privacy$', views.privacy_policy, name='privacy_policy'),
-    url(r'^adventure-list$', views.adventure_list, name='adventure-list'),
-    url(r'^manual$', views.manual, name='manual'),
-    url(r'^news/', include('news.urls')),
+    re_path(r'^$', views.index, name='index'),
+    re_path(r'^about$', views.about, name='about'),
+    re_path(r'^privacy$', views.privacy_policy, name='privacy_policy'),
+    re_path(r'^adventure-list$', views.adventure_list, name='adventure-list'),
+    re_path(r'^manual$', views.manual, name='manual'),
+    re_path(r'^news/', include('news.urls')),
 
     # routes into the front end apps
 
     # The following route will match anything starting with "main-hall" with or without a trailing slash.
     # Any routes matched here will be sent to the "main hall" angular app.
     # Additional path info in the route (e.g, /main-hall/shop or /main-hall/wizard) will be handled by angular's router.
-    url(r'^main-hall', views.main_hall, name='main-hall'),
+    re_path(r'^main-hall', views.main_hall, name='main-hall'),
 
     # the "adventure" app
-    url(r'^adventure/(?P<slug>[\w-]+)/$', views.adventure, name='adventure'),
+    re_path(r'^adventure/(?P<slug>[\w-]+)/$', views.adventure, name='adventure'),
 ]

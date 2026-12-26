@@ -1,4 +1,4 @@
-from django.conf.urls import url, include
+from django.urls import include, re_path
 from rest_framework import routers
 
 from .views import LogViewSet, PlayerViewSet, PlayerProfileViewSet, RatingViewSet, SavedGameViewSet
@@ -14,5 +14,5 @@ router.register(r'log', LogViewSet)
 
 urlpatterns = [
     # REST API routes
-    url(r'^api/player', include(router.urls)),
+    re_path(r'^api/player', include(router.urls)),
 ]
